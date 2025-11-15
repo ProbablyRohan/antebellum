@@ -1,0 +1,1457 @@
+namespace = lucky_nation
+
+#Startup Event
+country_event = {
+	id = lucky_nation.0
+	title = lucky_nation.0.t
+	desc = lucky_nation.0.d
+	picture = POPE_PREACHING_eventPicture  
+	
+	hidden = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name = lucky_nation.0.a
+		if = {
+			limit = {
+				any_country = {
+					luck = yes
+				}
+			}
+			country_event = { id = lucky_nation.1 }
+			country_event = { id = lucky_nation.2 }
+			country_event = { id = lucky_nation.3 }
+			country_event = { id = lucky_nation.4 }
+			country_event = { id = lucky_nation.5 }
+			country_event = { id = lucky_nation.6 }
+			country_event = { id = lucky_nation.7 }
+			country_event = { id = lucky_nation.8 }
+			country_event = { id = lucky_nation.9 }
+			country_event = { id = lucky_nation.11 }
+			country_event = { id = lucky_nation.12 }
+			country_event = { id = lucky_nation.13 }
+			country_event = { id = lucky_nation.14 }
+			country_event = { id = lucky_nation.15 }
+			country_event = { id = lucky_nation.16 }
+			country_event = { id = lucky_nation.17 }
+			country_event = { id = lucky_nation.18 }
+			country_event = { id = lucky_nation.19 }
+			country_event = { id = lucky_nation.21 }
+			country_event = { id = lucky_nation.22 }
+			country_event = { id = lucky_nation.23 }
+			country_event = { id = lucky_nation.24 }
+			country_event = { id = lucky_nation.26 }
+			country_event = { id = lucky_nation.27 }
+			country_event = { id = lucky_nation.28 }
+			country_event = { id = lucky_nation.29 }
+			country_event = { id = lucky_nation.30 }
+			country_event = { id = lucky_nation.31 }
+			country_event = { id = lucky_nation.32 }
+			country_event = { id = lucky_nation.33 }
+		}
+	}
+}
+	
+#Balkans
+country_event = {
+	id = lucky_nation.1
+	title = lucky_nation.1.t
+	desc = lucky_nation.1.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.1.a
+		ai_chance = { factor = 20 }
+		CRO = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.1.b
+		ai_chance = { factor = 20 }
+		SLV = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.1.c
+		ai_chance = { factor = 20 }
+		SER = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.1.e
+		ai_chance = { factor = 20 }
+		BYZ = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Poland
+country_event = {
+	id = lucky_nation.2
+	title = lucky_nation.2.t
+	desc = lucky_nation.2.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.2.a
+		ai_chance = { factor = 20 }
+		PLN = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.2.b
+		ai_chance = { factor = 20 }
+		VIS = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.2.c
+		ai_chance = { factor = 20 }
+		LUD = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.2.d
+		ai_chance = { factor = 20 }
+		MAZ = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.2.e
+		ai_chance = { factor = 20 }
+		SIL = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Ruthenia
+country_event = {
+	id = lucky_nation.3
+	title = lucky_nation.3.t
+	desc = lucky_nation.3.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.3.a
+		ai_chance = { factor = 20 }
+		KIE = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.3.b
+		ai_chance = { factor = 20 }
+		VOL = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.3.c
+		ai_chance = { factor = 20 }
+		WRT = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.3.d
+		ai_chance = { factor = 20 }
+		CHR = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.3.e
+		ai_chance = { factor = 20 }
+		ZAZ = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Russia
+country_event = {
+	id = lucky_nation.4
+	title = lucky_nation.4.t
+	desc = lucky_nation.4.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.4.a
+		ai_chance = { factor = 20 }
+		MOS = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.4.b
+		ai_chance = { factor = 20 }
+		TVE = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.4.c
+		ai_chance = { factor = 20 }
+		NZH = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.4.d
+		ai_chance = { factor = 20 }
+		VLG = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.4.e
+		ai_chance = { factor = 20 }
+		RYA = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Baltics
+country_event = {
+	id = lucky_nation.5
+	title = lucky_nation.5.t
+	desc = lucky_nation.5.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.5.a
+		ai_chance = { factor = 33 }
+		PRR = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.5.b
+		ai_chance = { factor = 33 }
+		EST = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.5.c
+		ai_chance = { factor = 33 }
+		LVA = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Carpathia
+country_event = {
+	id = lucky_nation.6
+	title = lucky_nation.6.t
+	desc = lucky_nation.6.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.4.a
+		ai_chance = { factor = 50 }
+		MVA = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.6.c
+		ai_chance = { factor = 50 }
+		MGY = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Wends
+country_event = {
+	id = lucky_nation.7
+	title = lucky_nation.7.t
+	desc = lucky_nation.7.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.7.a
+		ai_chance = { factor = 50 }
+		POM = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.7.d
+		ai_chance = { factor = 50 }
+		OBD = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+}
+
+#Scandinavia
+country_event = {
+	id = lucky_nation.8
+	title = lucky_nation.8.t
+	desc = lucky_nation.8.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.8.b
+		ai_chance = { factor = 25 }
+		FIN = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.8.c
+		ai_chance = { factor = 25 }
+		NOR = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.8.d
+		ai_chance = { factor = 25 }
+		DAN = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.8.e
+		ai_chance = { factor = 25 }
+		SWE = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Italy
+country_event = {
+	id = lucky_nation.9
+	title = lucky_nation.9.t
+	desc = lucky_nation.9.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.9.a
+		ai_chance = { factor = 25 }
+		IVR = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.9.b
+		ai_chance = { factor = 25 }
+		PAP = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.9.c
+		ai_chance = { factor = 25 }
+		VEN = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.9.e
+		ai_chance = { factor = 25 }
+		LAN = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Austria Bohemia
+country_event = {
+	id = lucky_nation.11
+	title = lucky_nation.11.t
+	desc = lucky_nation.11.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.11.a
+		ai_chance = { factor = 50 }
+		BOH = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.11.b
+		ai_chance = { factor = 50 }
+		STY = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Netherlands
+country_event = {
+	id = lucky_nation.12
+	title = lucky_nation.12.t
+	desc = lucky_nation.12.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.12.a
+		ai_chance = { factor = 20 }
+		HOL = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.12.b
+		ai_chance = { factor = 20 }
+		UTR = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.12.c
+		ai_chance = { factor = 20 }
+		BRB = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.12.d
+		ai_chance = { factor = 20 }
+		FRI = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.12.e
+		ai_chance = { factor = 20 }
+		GEL = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Iberia
+country_event = {
+	id = lucky_nation.13
+	title = lucky_nation.13.t
+	desc = lucky_nation.13.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.13.a
+		ai_chance = { factor = 33 }
+		ASU = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.13.b
+		ai_chance = { factor = 33 }
+		NAV = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.13.c
+		ai_chance = { factor = 33 }
+		GAL = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Anatolia
+country_event = {
+	id = lucky_nation.14
+	title = lucky_nation.14.t
+	desc = lucky_nation.14.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.14.a
+		ai_chance = { factor = 20 }
+		NCI = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.14.b
+		ai_chance = { factor = 20 }
+		AKG = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.14.c
+		ai_chance = { factor = 20 }
+		ZNG = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.14.d
+		ai_chance = { factor = 20 }
+		ATG = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.14.e
+		ai_chance = { factor = 20 }
+		AKR = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.14.d
+		ai_chance = { factor = 20 }
+		TKK = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.14.e
+		ai_chance = { factor = 20 }
+		CLC = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#China
+country_event = {
+	id = lucky_nation.15
+	title = lucky_nation.15.t
+	desc = lucky_nation.15.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+
+	# MIN is a reserved keyword so we cannot scope to it
+	# doing 'MIN = { }' does not work, so instead we
+	# catch it and save it as the event target and use
+	# that instead.
+	immediate = {
+		hidden_effect = {
+			random_country = {
+				limit = {
+					tag = MIN
+				}
+				save_event_target_as = MIN
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.15.a
+		ai_chance = { factor = 20 }
+		YUE = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.15.b
+		ai_chance = { factor = 20 }
+		HNN = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.15.c
+		ai_chance = { factor = 20 }
+		SNG = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.15.d
+		ai_chance = { factor = 20 }
+		event_target:MIN = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.15.e
+		ai_chance = { factor = 20 }
+		ZHH = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Korea & Manchuria
+country_event = {
+	id = lucky_nation.16
+	title = lucky_nation.16.t
+	desc = lucky_nation.16.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.16.a
+		ai_chance = { factor = 20 }
+		JSN = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.16.b
+		ai_chance = { factor = 20 }
+		GOR = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.16.c
+		ai_chance = { factor = 20 }
+		TMG = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.16.c
+		ai_chance = { factor = 20 }
+		ODL = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+
+}
+
+#Oirats
+country_event = {
+	id = lucky_nation.17
+	title = lucky_nation.17.t
+	desc = lucky_nation.17.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.17.a
+		ai_chance = { factor = 20 }
+		CRS = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.17.b
+		ai_chance = { factor = 20 }
+		KHT = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.17.c
+		ai_chance = { factor = 20 }
+		DRB = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.17.c
+		ai_chance = { factor = 20 }
+		TRG = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+
+}
+
+#Tocharians and Khitans
+country_event = {
+	id = lucky_nation.18
+	title = lucky_nation.18.t
+	desc = lucky_nation.18.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.18.a
+		ai_chance = { factor = 20 }
+		QQT = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.18.b
+		ai_chance = { factor = 20 }
+		SLH = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.18.c
+		ai_chance = { factor = 20 }
+		KUC = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.18.c
+		ai_chance = { factor = 20 }
+		KRR = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+
+}
+
+#Japan
+country_event = {
+	id = lucky_nation.19
+	title = lucky_nation.19.t
+	desc = lucky_nation.19.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.19.b
+		ai_chance = { factor = 33 }
+		KMK = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.19.c
+		ai_chance = { factor = 33 }
+		AWG = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.19.c
+		ai_chance = { factor = 33 }
+		NGO = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+
+}
+
+#Toyouji
+country_event = {
+	id = lucky_nation.21
+	title = lucky_nation.21.t
+	desc = lucky_nation.21.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.21.a
+		TJJ = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Bulgaria
+country_event = {
+	id = lucky_nation.22
+	title = lucky_nation.22.t
+	desc = lucky_nation.22.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.22.a
+		BUL = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Sicily
+country_event = {
+	id = lucky_nation.23
+	title = lucky_nation.23.t
+	desc = lucky_nation.23.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.23.a
+		SIC = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Novgorod
+country_event = {
+	id = lucky_nation.24
+	title = lucky_nation.24.t
+	desc = lucky_nation.24.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.23.a
+		NOV = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Lithuania
+country_event = {
+	id = lucky_nation.26
+	title = lucky_nation.26.t
+	desc = lucky_nation.26.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.26.a
+		LIT = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Lombardy
+country_event = {
+	id = lucky_nation.27
+	title = lucky_nation.27.t
+	desc = lucky_nation.27.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.27.a
+		LOM = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Veleti
+country_event = {
+	id = lucky_nation.28
+	title = lucky_nation.28.t
+	desc = lucky_nation.28.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.28.a
+		VLT = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Saxony
+country_event = {
+	id = lucky_nation.29
+	title = lucky_nation.29.t
+	desc = lucky_nation.29.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+	
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.29.a
+		SAX = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Persia
+country_event = {
+	id = lucky_nation.30
+	title = lucky_nation.30.t
+	desc = lucky_nation.30.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.30.b
+		ai_chance = { factor = 33 }
+		SSN = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.30.c
+		ai_chance = { factor = 33 }
+		INJ = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.30.e
+		ai_chance = { factor = 33 }
+		MRV = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Central Asia
+country_event = {
+	id = lucky_nation.31
+	title = lucky_nation.31.t
+	desc = lucky_nation.31.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.31.a
+		ai_chance = { factor = 20 }
+		MGS = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.31.b
+		ai_chance = { factor = 20 }
+		TRK = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.31.c
+		ai_chance = { factor = 20 }
+		GRH = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.31.e
+		ai_chance = { factor = 20 }
+		MNK = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.31.f
+		ai_chance = { factor = 20 }
+		GRG = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Mesopotamia
+country_event = {
+	id = lucky_nation.32
+	title = lucky_nation.32.t
+	desc = lucky_nation.32.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.32.a
+		ai_chance = { factor = 25 }
+		JLR = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.32.b
+		ai_chance = { factor = 25 }
+		MSN = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.32.c
+		ai_chance = { factor = 25 }
+		NNV = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+	
+	option = {
+		name = lucky_nation.32.e
+		ai_chance = { factor = 25 }
+		KRN = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#Chadpurids
+country_event = {
+	id = lucky_nation.33
+	title = lucky_nation.33.t
+	desc = lucky_nation.33.d
+	picture = POPE_PREACHING_eventPicture
+	
+	is_triggered_only = yes
+
+	hidden = yes
+	
+	option = {
+		name = lucky_nation.33.a
+		SHP = {
+			add_country_modifier = {
+				name = ab_luck
+				duration = -1
+			}
+		}
+	}
+}
+
+#NO CHEATING
+country_event = {
+	id = lucky_nation.1000
+	title = lucky_nation.1000.t
+	desc = lucky_nation.1000.d
+	picture = POPE_PREACHING_eventPicture
+
+	hidden = yes
+
+	trigger = {
+		ai = no
+		has_country_modifier = ab_luck
+	}
+	
+	option = {
+		name = lucky_nation.1000.a
+		remove_country_modifier = ab_luck
+	}
+}

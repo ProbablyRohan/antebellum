@@ -1,0 +1,20 @@
+country_decisions = {
+	
+	rename_temugid_empire = {
+		major = yes
+		potential = {
+			ai = no
+			tag = TMG
+			has_country_flag = renamed_temugid
+		}
+		allow = {
+		}
+		effect = {
+			override_country_name = TMGE
+			clr_country_flag = renamed_temugid
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

@@ -1,0 +1,56 @@
+country_decisions = {
+	
+	form_caliphate = {
+		major = yes
+		potential = {
+			ai = no
+			religion_group = muslim
+			NOT = { exists = TCL }
+		}
+
+		allow = {
+			custom_trigger_tooltip = {
+				tooltip = AB_UNIFIED_ISLAM
+				has_country_flag = has_unified_islam
+			}
+			is_at_war = no
+			is_subject = no
+			prestige = 90
+			legitimacy = 90
+		}
+
+		effect = {
+			hidden_effect = {
+				save_global_event_target_as = ab_formertag_tcl
+			}
+			change_tag = TCL
+			override_country_name = TCL
+			if = {
+				limit = {
+					has_custom_ideas = no
+				}
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			if = {
+				limit = {
+					NOT = { government_rank = 3 }
+				}
+				set_government_rank = 3
+			}
+			hidden_effect = {
+				# Color Choice
+				country_event = {
+					id = ab_revert_formertag.1
+				}
+				# Name Choice
+				country_event = {
+					id = ab_revert_formertag.2
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}	
+}

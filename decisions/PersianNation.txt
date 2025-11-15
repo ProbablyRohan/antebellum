@@ -1,0 +1,132 @@
+country_decisions = {
+
+	persian_nation = {
+		major = yes
+		potential = {
+			OR = {
+				has_reform = persianprince
+				has_reform = persianprincet
+			}
+			OR = {
+				NOT = { has_saved_global_event_target = AB_Persia_target }
+				event_target:AB_Persia_target = {
+					exists = no
+				}
+			}
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 4338
+				province_id = 4341
+				province_id = 429
+				province_id = 4326
+				province_id = 445
+				province_id = 431
+				province_id = 2218
+			}
+			OR = {
+				NOT = { owned_by = ROOT }
+				NOT = { is_core = ROOT }
+			}
+		}
+		allow = {
+			culture_group = iranian
+			if = {
+				limit = {
+					ai = yes
+				}
+				num_of_owned_provinces_with = {
+					region = persia_region
+					value = 30
+				}
+			}
+			else = {
+				owns_core_province = 4338
+				owns_core_province = 4341
+				owns_core_province = 429
+				owns_core_province = 4326
+				owns_core_province = 445
+				owns_core_province = 431
+				owns_core_province = 2218
+			}
+			is_at_war = no
+			is_subject = no
+		}
+		effect = {
+			hidden_effect = {
+				save_global_event_target_as = ab_formertag_per
+			}
+			set_country_flag = eranshahr_rename_flag
+			add_prestige = 25
+			if = {
+				limit = {
+					religion = zoroastrian
+				}
+				change_tag = PER
+			}
+			else_if = {
+				limit = {
+					religion_group = muslim
+				}
+				change_tag = PRZ
+			}
+			else_if = {
+				limit = {
+					religion_group = christian
+				}
+				change_tag = PRC
+			}
+			hidden_effect = {
+				save_global_event_target_as = AB_Persia_target
+			}
+			remove_non_electors_emperors_from_empire_effect = yes
+			set_government_rank = 3
+			if = {
+				limit = {
+					government = theocracy
+				}
+				add_government_reform = persianempiret
+			}
+			if = {
+				limit = {
+					government = monarchy
+					is_revolutionary = no
+				}
+				add_government_reform = persianempire
+			}
+			add_country_modifier = {
+				name = "centralization_modifier"
+				duration = 7300
+			}
+			if = {
+				limit = {
+					NOT = { primary_culture = persian }
+				}
+				change_primary_culture = persian
+			}
+			if = {
+				limit = { has_custom_ideas = no }
+				country_event = { id = ideagroups.1 } #Swap Ideas
+			}
+			swap_non_generic_missions = yes
+			hidden_effect = {
+				# Color Choice
+				country_event = {
+					id = ab_revert_formertag.1
+				}
+				# Name Choice
+				country_event = {
+					id = ab_revert_formertag.2
+				}
+				country_event = {
+					id = ab_pachiev.15
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+		ai_importance = 400
+	}
+	
+}

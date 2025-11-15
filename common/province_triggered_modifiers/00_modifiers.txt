@@ -1,0 +1,412 @@
+### VIKTOR NOTE: DON'T CREATE ANY NEW TRIGGERED MODIFIERS ###
+### ALL THE UNSUED MODIFIERS HAVE BEEN REMOVED ###
+### ALL THE USED MODIFIERS HAVE BEEN MIGRATED TO ON ACTIONS, EVENTS OR SIMILAR REWARDS ###
+
+catholic_rome = {
+	potential = {
+		owner = {
+			religion = catholic
+			NOT = { tag = PAP }
+		}
+	}
+
+	trigger = {	
+		# AB [[[
+		owner = {
+			NOT = { overlord_of = PAP }
+			custom_trigger_tooltip = {
+				tooltip = no_dip_malus_reward_tt
+				NOT = { has_country_flag = general_flag_Rome_flag }			
+			}
+		}
+		# ]]]
+	}
+
+	papal_influence = -10
+	diplomatic_reputation = -1
+	#icon = 9
+}
+
+non_catholic_rome = {
+	potential = {
+	}
+	
+	trigger = {
+		owner = {
+			NOT = { religion = catholic }
+		}
+	}
+
+	prestige = 0.5
+	missionaries = 1
+	
+	#Province scope
+	on_activation = {
+	
+	}
+	
+	on_deactivation = {
+	
+	}
+	
+}
+
+religious_center = {
+	potential = {
+	}
+	
+	trigger = {
+		if = {
+			limit = {
+				province_id = 118 # Roma
+			}
+			religion = catholic
+		}
+		else_if = {
+			limit = {
+				province_id = 385 # Mecca
+			}
+			religion_group = muslim
+		}
+		else_if = {
+			limit = {
+				province_id = 409 # Hillah
+			}
+			religion = shiite
+		}
+		else_if = {
+			limit = {
+				province_id = 677
+			}
+			religion = vajrayana
+		}
+		else_if = {
+			limit = {
+				province_id = 2075
+			}
+			religion = sikhism
+		}
+		else_if = {
+			limit = {
+				province_id = 2095
+			}
+			religion = hinduism
+		}
+		else_if = {
+			limit = {
+				province_id = 2099
+			}
+			religion = buddhism
+		}
+		else_if = {
+			limit = {
+				province_id = 2311
+			}
+			religion = shiite
+		}
+		else_if = {
+			limit = {
+				province_id = 2221
+			}
+			religion = shiite
+		}
+		else_if = {
+			limit = {
+				province_id = 4359
+			}
+			religion = shinto
+		}
+		else_if = {
+			limit = {
+				province_id = 4720
+			}
+			OR = {
+				religion = protestant
+				religion = reformed
+			}
+		}
+		else_if = {
+			limit = {
+				province_id = 266
+			}
+			religion = hussite
+		}
+		else_if = {
+			limit = {
+				province_id = 2140 # Yanzhou
+			}
+			religion = confucianism
+		}
+		else_if = {
+			limit = {
+				province_id = 1 # Stockholm - or rather Uppsala
+			}
+			# AB [[[
+			OR = {
+				religion = norse_pagan_reformed
+				religion = reformed_norse
+			}
+			# ]]]
+		}
+		else_if = {
+			limit = {
+				OR = {
+					province_id = 2212
+					province_id = 4430
+					province_id = 4336
+					province_id = 2221
+					province_id = 2207
+					province_id = 2235
+					province_id = 2236
+					province_id = 2218
+					province_id = 441
+					province_id = 2223
+				}
+			}
+			religion = zoroastrian
+		}
+	}
+
+	local_missionary_strength = -0.05
+	
+	#Province scope
+	on_activation = {
+	
+	}
+	
+	on_deactivation = {
+	
+	}
+}
+
+# Perpetual Diet
+perpetual_diet = {
+	potential = {
+	}
+	
+	trigger = {
+		owner = {
+			is_part_of_hre = yes
+		}
+		controller = {
+			OR = {
+				is_part_of_hre = yes
+				NOT = { war_with = emperor }
+			}
+		}
+	}
+
+	prestige = 0.5
+	local_development_cost = -0.05
+	is_imperial_modifier = yes
+
+	on_activation = {
+		emperor = {
+			remove_country_modifier = diet_occupied
+		}
+	}
+	
+	on_deactivation = {
+		emperor = {
+			add_country_modifier = { name = diet_occupied duration = -1 }
+		}
+	}
+}
+
+#Coptic control of Alexandria
+coptic_alexandria = {
+	potential = {
+	}
+	
+	trigger = {
+		owner = {
+			religion = coptic
+		}
+	}
+	
+	prestige = 0.5
+	missionaries = 1
+	tolerance_own = 1
+	
+	#Province scope
+	on_activation = {
+	}
+	
+	on_deactivation = {
+	}
+}
+
+#Therevada Control of sacred tooth
+theravada_kotte = {
+	potential = {
+	}
+	
+	trigger = {
+		owner = {
+			religion = buddhism
+		}
+	}
+	
+	prestige = 0.5
+	missionaries = 1
+	tolerance_own = 1
+	
+	#Province scope
+	on_activation = {
+	}
+	
+	on_deactivation = {
+	}
+}
+
+#Vajrayana Control of Lhasa
+vajrayana_lhasa = {
+	potential = {
+	}
+	
+	trigger = {
+		owner = {
+			religion = vajrayana
+		}
+	}
+	
+	prestige = 0.5
+	missionaries = 1
+	tolerance_own = 1
+	
+	#Province scope
+	on_activation = {
+	}
+	
+	on_deactivation = {
+	}
+}
+
+#Mahayana control of Louyang
+mahayana_louyang = {
+	potential = {
+	}
+	
+	trigger = {
+		owner = {
+			religion = mahayana
+		}
+	}
+	
+	prestige = 0.5
+	missionaries = 1
+	tolerance_own = 1
+	
+	#Province scope
+	on_activation = {
+	}
+	
+	on_deactivation = {
+	}
+}
+
+#Buddhist control of Bodh Gaya
+buddhist_bodh_gaya = {
+	potential = {
+	}
+	
+	trigger = {
+		owner = {
+			uses_karma = yes
+		}
+	}
+	
+	prestige = 0.5
+	missionaries = 1
+	global_heretic_missionary_strength = 0.02
+	
+	#Province scope
+	on_activation = {
+	}
+	
+	on_deactivation = {
+	}
+}
+
+# Hindu control of Varanasi
+hindu_varanasi = {
+	potential = {
+	}
+	
+	trigger = {
+		owner = {
+			religion = hinduism
+		}
+	}
+	
+	prestige = 0.5
+	missionaries = 1
+	tolerance_own = 1
+	
+	#Province scope
+	on_activation = {
+	}
+	
+	on_deactivation = {
+	}
+}
+
+# Christian control of Mecca
+christian_mecca = {
+	potential = {
+	}
+	
+	trigger = {
+		owner = {
+			religion_group = christian
+		}
+	}
+	
+	prestige = 0.5
+	missionaries = 1
+	tolerance_own = 1
+	
+	#Province scope
+	on_activation = {
+	}
+	
+	on_deactivation = {
+	}
+}
+
+changbai_mountain = {
+	potential = {
+	}
+	trigger = {
+		owner = {
+			OR = {
+				primary_culture = manchu
+				primary_culture = manchu_new
+				primary_culture = korean
+				primary_culture = korean_new
+			}
+			owns_core_province = 2743
+			owns_core_province = 4201
+		}
+	}
+	
+	tolerance_own = 1
+	prestige = 0.5
+}
+
+promised_land_modifier = {
+	potential = {}
+	trigger = {
+		owner = {
+			religion = jewish
+			owns_core_province = 379
+			owns_core_province = 364
+			owns_core_province = 1854
+		}
+		religion = jewish
+	}
+	land_morale = 0.1
+	naval_morale = 0.1
+	tolerance_own = 2
+	church_loyalty_modifier = 0.1
+}

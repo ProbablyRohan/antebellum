@@ -1,0 +1,20 @@
+government = monarchy
+add_government_reform = appanage_reform
+government_rank = 1
+technology_group = western
+primary_culture = gascon
+add_accepted_culture = cosmopolitan_french
+religion = catholic
+capital = 174 	# Bordeaux
+set_country_flag = ab_is_rome_heir
+
+1411.8.9 = {
+	monarch = {
+		name = "Edouard V"
+		dynasty = "de Toulouse"
+		birth_date = 1398.1.9
+		adm = 2
+		dip = 3
+		mil = 2
+	}
+}

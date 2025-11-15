@@ -1,0 +1,19 @@
+country_decisions = {
+	
+	rename_heavenly_empire = {
+		major = yes
+		potential = {
+			tag = CLE
+			has_country_flag = renamed_heavenly
+		}
+		allow = {
+		}
+		effect = {
+			clr_country_flag = renamed_heavenly
+			override_country_name = RENAME_HEAVENLY
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}

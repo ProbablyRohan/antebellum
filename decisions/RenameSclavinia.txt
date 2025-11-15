@@ -1,0 +1,25 @@
+country_decisions = {
+	
+	rename_sclavinia = {
+		major = yes
+
+		potential = {
+			has_country_flag = ser_unlock_sclavinia_rename
+		}
+
+		allow = {
+			tag = SER
+			is_at_war = no
+			is_subject = no
+		}
+
+		effect = {
+			clr_country_flag = ser_unlock_sclavinia_rename
+			override_country_name = SCLAVINIA
+		}
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

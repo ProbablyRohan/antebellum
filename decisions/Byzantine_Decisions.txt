@@ -1,0 +1,54 @@
+country_decisions = {
+	BYZ_bosphorus_toll_decision = {
+		major = yes
+		potential = {
+			has_country_flag = BYZ_unlocked_bosphorus_toll
+		}
+		provinces_to_highlight = {
+			OR = {
+				province_id = 151
+				province_id = 316
+			}
+		}
+		allow = {
+			hidden_trigger = {
+				has_country_flag = BYZ_unlocked_bosphorus_toll
+			}
+			151 = {
+				owned_by = ROOT
+				has_shipyard_building_trigger = yes
+				development = 50
+				has_coast_defense_building_trigger = yes
+			}
+			316 = {
+				owned_by = ROOT
+				has_shipyard_building_trigger = yes
+				development = 20
+				has_coast_defense_building_trigger = yes
+			}
+			navy_size = 80
+		}
+		effect = {
+			clr_country_flag = BYZ_unlocked_bosphorus_toll
+			add_years_of_trade_income = {
+				years = 1
+				custom_tooltip = BYZ_add_1_years_of_trade_income
+			}
+			151 = {
+				add_province_modifier = {
+					name = BYZ_bosphorus_toll
+					duration = -1
+				}
+			}
+			316 = {
+				add_province_modifier = {
+					name = BYZ_bosphorus_toll
+					duration = -1
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 100
+		}
+	}
+}

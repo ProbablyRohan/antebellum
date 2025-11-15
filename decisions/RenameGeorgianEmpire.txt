@@ -1,0 +1,19 @@
+country_decisions = {
+	
+	rename_georgian_empire = {
+		major = yes
+		potential = {
+			tag = GEO
+			has_country_flag = geo_unlock_rename
+		}
+		allow = {
+		}
+		effect = {
+			clr_country_flag = geo_unlock_rename
+			override_country_name = GEMPIRE
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

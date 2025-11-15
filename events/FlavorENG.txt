@@ -1,0 +1,752 @@
+########################################
+# Major Flavor Events                  #
+########################################
+
+namespace = flavor_eng
+normal_or_historical_nations = yes
+
+# The Admirality
+country_event = {
+	id = flavor_eng.9111
+	title = "flavor_eng.EVTNAME9111"
+	desc = "flavor_eng.EVTDESC9111"
+	picture = NAVAL_MILITARY_eventPicture
+
+	trigger = {
+		NOT = { has_country_modifier = the_admirality }
+		NOT = { has_country_modifier = the_royal_army }
+		is_year = 1500
+		OR = {
+			AND = {
+				tag = ENG
+				NOT = { exists = GBR }
+			}
+			tag = GBR
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 1200
+	}
+
+	immediate = {
+		set_country_flag = ENG_had_event_9111
+	}
+	
+	option = {			# Let us authorize the Admirality
+		name = "flavor_eng.EVTOPTA9111"
+		ai_chance = { factor = 90 }
+		add_country_modifier = {
+			name = the_admirality
+			duration = -1
+		}
+	}
+	option = {			# Let us institute the Royal Army instead
+		name = "flavor_eng.EVTOPTB9111"
+		ai_chance = { factor = 10 }
+		add_country_modifier = {
+			name = the_royal_army
+			duration = -1
+		}
+	}
+}
+
+# The Royal Army
+country_event = {
+	id = flavor_eng.9112
+	title = "flavor_eng.EVTNAME9112"
+	desc = "flavor_eng.EVTDESC9112"
+	picture = MILITARY_CAMP_eventPicture
+
+	trigger = {
+		NOT = { has_country_modifier = the_admirality }
+		NOT = { has_country_modifier = the_royal_army }
+		is_year = 1500
+		OR = {
+			AND = {
+				tag = ENG
+				NOT = { exists = GBR }
+			}
+			tag = GBR
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 1200
+	}
+
+	immediate = {
+		set_country_flag = ENG_had_event_9112
+	}
+
+	option = {			# Let us institute the Royal Army
+		name = "flavor_eng.EVTOPTA9112"
+		ai_chance = { factor = 90 }
+		add_army_professionalism = 0.02
+		add_country_modifier = {
+			name = the_royal_army
+			duration = -1
+		}
+	}
+	option = {			# Let us authorize the Admirality instead
+		name = "flavor_eng.EVTOPTB9112"
+		ai_chance = { factor = 10 }
+		add_country_modifier = {
+			name = the_admirality
+			duration = -1
+		}
+	}
+}
+
+# The Act of Navigation
+country_event = {
+	id = flavor_eng.9127
+	title = "flavor_eng.EVTNAME9127"
+	desc = "flavor_eng.EVTDESC9127"
+	picture = SHIP_SAILING_eventPicture
+
+	fire_only_once = yes
+	
+	trigger = {
+		is_year = 1600
+		NOT = { is_year = 1700 }
+		OR = {
+			AND = {
+				tag = ENG
+				NOT = { exists = GBR }
+			}
+			tag = GBR
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 2000
+	}
+
+	option = {			# Enact
+		name = "flavor_eng.EVTOPTA9127"
+		ai_chance = { factor = 75 }
+		add_dip_power = 350
+	}
+	option = {			# The present policy is perfect
+		name = "flavor_eng.EVTOPTB9127"
+		ai_chance = { factor = 25 }
+		add_stability_or_adm_power = yes
+	}
+}
+
+# The Decree of Indulgence and the Bill of Test
+country_event = {
+	id = flavor_eng.9129
+	title = "flavor_eng.EVTNAME9129"
+	desc = "flavor_eng.EVTDESC9129"
+	picture = REFORM_eventPicture
+
+	fire_only_once = yes
+	
+	trigger = {
+		is_year = 1600
+		NOT = { is_year = 1700 }
+		OR = {
+			AND = {
+				tag = ENG
+				NOT = { exists = GBR }
+			}
+			tag = GBR
+		}
+		OR = {
+			religion = protestant
+			religion = reformed
+			religion = anglican
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 1200
+	}
+
+	option = {			# Religious Freedom for All
+		name = "flavor_eng.EVTOPTA9129"
+		ai_chance = { factor = 50 }
+		add_stability = -1
+		add_country_modifier = {
+			name = the_decree_of_indulgence
+			duration = -1
+		}
+	}
+	option = {			# Protestant Supremacy
+		name = "flavor_eng.EVTOPTB9129"
+		ai_chance = { factor = 50 }
+		add_stability = -1
+		add_country_modifier = {
+			name = bill_of_test
+			duration = -1
+		}
+	}
+	option = {			# Catholic Supremacy
+		name = "flavor_eng.EVTOPTC9129"
+		ai_chance = { factor = 0 }
+		change_religion = catholic
+		add_stability = -3
+	}
+}
+
+# The East India Company
+country_event = {
+	id = flavor_eng.9145
+	title = "flavor_eng.EVTNAME9145"
+	desc = "flavor_eng.EVTDESC9145"
+	picture = MERCHANTS_TALKING_eventPicture
+
+	is_triggered_only = yes
+
+	option = {			# We will exploit this!
+		name = "flavor_eng.EVTOPTA9145"
+		add_treasury = 500
+	}
+}
+
+# Ecgfrith Eadwulfing the Younger
+country_event = {
+	id = flavor_eng.9150
+	title = "flavor_eng.EVTNAME9150"
+	desc = "flavor_eng.EVTDESC9150"
+	picture = ADVISOR_eventPicture
+
+	trigger = {
+		NOT = { has_country_flag = ENG_had_event_9150 }
+		is_year = 1781
+		NOT = { is_year = 1806 }
+		OR = {
+			AND = {
+				tag = ENG
+				NOT = { exists = GBR }
+			}
+			tag = GBR
+		}
+		NOT = { advisor_exists = 315 }
+		OR = {
+			owns = 235		# Kent
+			owns = 236		# London
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 300
+	}
+
+	immediate = {
+		set_country_flag = ENG_had_event_9150
+	}
+	
+	option = {		# An Excellent Minister!
+		name = "EXCELLENTMINISTER"
+		add_adm_power = 25
+		if = {
+			limit = { owns = 235 }
+			define_advisor = {
+				type = statesman
+				name = "E. Eadwulfing the Younger"
+				culture = english
+				discount = yes
+				location = 235
+				skill = 3
+			}
+		}
+		if = {
+			limit = {
+				NOT = { owns = 235 }
+				owns = 236
+			}
+			define_advisor = {
+				type = statesman
+				name = "E. Eadwulfing the Younger"
+				culture = english
+				discount = yes
+				location = 236
+				skill = 3
+			}
+		}
+	}
+}
+
+# The Gunpowder Plot
+country_event = {
+	id = flavor_eng.9182
+	title = "flavor_eng.EVTNAME9182"
+	desc = "flavor_eng.EVTDESC9182"
+	picture = ASSASSINATION_eventPicture
+
+	fire_only_once = yes
+	
+	trigger = {
+		is_year = 1600
+		NOT = { is_year = 1650 }
+		OR = {
+			AND = {
+				tag = ENG
+				NOT = { exists = GBR }
+			}
+			tag = GBR
+		}
+		OR = {
+			religion = protestant
+			religion = reformed
+			religion = anglican
+		}
+		any_owned_province = {
+			is_capital = no
+			religion = catholic
+			can_spawn_rebels = catholic_rebels
+		}
+	}
+
+	mean_time_to_happen = {
+		months = 600
+	}
+
+	immediate = {
+		hidden_effect = {
+			random_owned_province = {
+				limit = {
+					is_capital = no
+					religion = catholic
+					can_spawn_rebels = catholic_rebels
+				}
+				set_province_flag = gunpowder_plot
+			}
+			random_owned_province = {
+				limit = {
+					is_capital = no
+					religion = catholic
+					can_spawn_rebels = catholic_rebels
+					NOT = { has_province_flag = gunpowder_plot }
+				}
+				set_province_flag = gunpowder_plot
+			}
+		}
+	}
+
+	option = {		# Punish all
+		name = "flavor_eng.EVTOPTA9182"
+		ai_chance = { factor = 75 }
+		add_stability_or_adm_power = yes
+		every_owned_province = {
+			limit = {
+				has_province_flag = gunpowder_plot
+			}
+			spawn_rebels = {
+				type = catholic_rebels
+				size = 2
+			}
+			clr_province_flag = gunpowder_plot
+		}
+		if = {
+			limit = {
+				PAP = {
+					exists = yes
+					religion = catholic
+				}
+			}
+			PAP = {
+				add_opinion = {
+					who = ROOT
+					modifier = eng_harsh_punishment_of_catholics
+				}
+			}
+		}
+		if = {
+			limit = {
+				SPA = {
+					exists = yes
+					religion = catholic
+				}
+			}
+			SPA = {
+				add_opinion = {
+					who = ROOT
+					modifier = eng_harsh_punishment_of_catholics
+					years = 10
+				}
+			}
+		}
+		if = {
+			limit = {
+				FRA = {
+					exists = yes
+					religion = catholic
+				}
+			}
+			FRA = {
+				add_opinion = {
+					who = ROOT
+					modifier = eng_harsh_punishment_of_catholics
+					years = 10
+				}
+			}
+		}
+	}
+	option = {		# Punish conspirators
+		name = "flavor_eng.EVTOPTB9182"
+		ai_chance = { factor = 25 }
+		add_stability = -2
+	}
+}
+
+
+########################################
+# Minor Flavor Events                  #
+########################################
+# Rule Britannia - Oxbridge rivalry
+country_event = { 
+	id = flavor_eng.9880
+	title = flavor_eng.9880.t
+	desc = flavor_eng.9880.d
+	picture = UNIVERSITY_eventPicture
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		237 = {
+			owned_by = ROOT
+		}
+		4370 = {
+			owned_by = ROOT
+		}
+		mission_completed = nrm_universities
+	}
+	
+	immediate = {
+		
+	}
+	
+	option = {
+		name = flavor_eng.9880.a
+		
+		if = {
+			limit = {
+				check_variable = {
+					which = oxbridge_subject
+					value = 1
+				}
+				NOT = {
+					check_variable = {
+						which = oxbridge_subject
+						value = 2
+					}
+				}
+			}
+			add_country_modifier = {
+				name = "rb_eng_passage_spheres"
+				duration = 1825
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = {
+					which = oxbridge_subject
+					value = 2
+				}
+				NOT = {
+					check_variable = {
+						which = oxbridge_subject
+						value = 3
+					}
+				}
+			}
+			add_country_modifier = {
+				name = "rb_eng_theory_warfare"
+				duration = 1825
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = {
+					which = oxbridge_subject
+					value = 3
+				}
+				NOT = {
+					check_variable = {
+						which = oxbridge_subject
+						value = 4
+					}
+				}
+			}
+			add_country_modifier = {
+				name = "rb_eng_philosophy_royalty"
+				duration = 1825
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = {
+					which = oxbridge_subject
+					value = 4
+				}
+				NOT = {
+					check_variable = {
+						which = oxbridge_subject
+						value = 5
+					}
+				}
+			}
+			add_country_modifier = {
+				name = "rb_eng_divine_common"
+				duration = 1825
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = {
+					which = oxbridge_subject
+					value = 5
+				}
+			}
+			add_country_modifier = {
+				name = "rb_eng_national_economy"
+				duration = 1825
+			}
+		}
+		custom_tooltip = "flavor_eng.9880.a.tooltip"
+		hidden_effect = {
+			country_event = {
+				id = flavor_eng.9880
+				days = 3650
+			}
+			if = {
+				limit = {
+					check_variable = {
+						which = oxbridge_subject
+						value = 1
+					}
+					NOT = {
+						check_variable = {
+							which = oxbridge_subject
+							value = 2
+						}
+					}
+				}
+				random_list = {
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 2
+						}
+					}
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 3
+						}
+					}
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 4
+						}
+					}
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 5
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = {
+						which = oxbridge_subject
+						value = 2
+					}
+					NOT = {
+						check_variable = {
+							which = oxbridge_subject
+							value = 3
+						}
+					}
+				}
+				random_list = {
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 1
+						}
+					}
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 3
+						}
+					}
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 4
+						}
+					}
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 5
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = {
+						which = oxbridge_subject
+						value = 3
+					}
+					NOT = {
+						check_variable = {
+							which = oxbridge_subject
+							value = 4
+						}
+					}
+				}
+				random_list = {
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 1
+						}
+					}
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 2
+						}
+					}
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 4
+						}
+					}
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 5
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = {
+						which = oxbridge_subject
+						value = 4
+					}
+					NOT = {
+						check_variable = {
+							which = oxbridge_subject
+							value = 5
+						}
+					}
+				}
+				random_list = {
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 1
+						}
+					}
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 2
+						}
+					}
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 3
+						}
+					}
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 5
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					check_variable = {
+						which = oxbridge_subject
+						value = 5
+					}
+				}
+				random_list = {
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 1
+						}
+					}
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 2
+						}
+					}
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 3
+						}
+					}
+					25 = {
+						set_variable = {
+							which = oxbridge_subject
+							value = 4
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					check_variable = {
+						which = oxbridge_symposium
+						value = 0
+					}
+					NOT = {
+						check_variable = {
+							which = oxbridge_symposium
+							value = 1
+						}
+					}
+				}	
+				set_variable = { which = oxbridge_symposium value = 2 }
+			}
+			else_if = {
+				limit = {
+					check_variable = {
+						which = oxbridge_symposium
+						value = 1
+					}
+					NOT = {
+						check_variable = {
+							which = oxbridge_symposium
+							value = 2
+						}
+					}
+				}	
+				set_variable = { which = oxbridge_symposium value = 2 }
+			}
+			else_if = {
+				limit = {
+					check_variable = {
+						which = oxbridge_symposium
+						value = 2
+					}
+				}	
+				set_variable = { which = oxbridge_symposium value = 1 }
+			}
+		}
+	}
+}
+	

@@ -1,0 +1,25 @@
+country_decisions = {
+	
+	rename_west_francia = {
+		major = yes
+		potential = {
+			ai = no
+			tag = FRC
+			OR = { 
+				exists = MFC
+				exists = EFC
+			}
+			NOT = { has_country_flag = wfrancia }
+		}
+		allow = {
+		}
+		effect = {
+			override_country_name = RENAME_WFRANCIA
+			set_country_flag = wfrancia
+			set_country_flag = has_overriden_name_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

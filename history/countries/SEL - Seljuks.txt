@@ -1,0 +1,30 @@
+government = monarchy
+add_government_reform = ottoman_government
+government_rank = 2
+primary_culture = turkish
+religion = sunni
+technology_group = ottoman
+religious_school = hanafi_school
+capital = 329	# Sivas
+add_army_professionalism = 0.05
+historical_rival = NAZ
+
+1440.5.14 = { 
+	monarch = {
+		name = "Arslan V"
+		dynasty = "Selcukoglu"
+		birth_date = 1417.1.1
+		death_date = 1497.4.3
+		adm = 3
+		dip = 2
+		mil = 4
+		leader = {
+			name = "Arslan V Selcukoglu"
+			type = general
+			fire = 3
+			shock = 3
+			manuever = 2
+			siege = 2
+		}
+	}
+}

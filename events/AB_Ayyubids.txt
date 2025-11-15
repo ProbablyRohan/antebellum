@@ -1,0 +1,71 @@
+namespace = ab_ayyubids
+
+#The Title of Khalifa
+country_event = {
+	id = ab_ayyubids.1
+	title = flavor_hsn.3.t
+	desc = flavor_hsn.3.d
+	picture = CONQUEROR_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = flavor_hsn.3.a
+		add_legitimacy = 25
+		add_country_modifier = {
+			name = hsn_abbasid_authority
+			duration = -1
+		}
+	}
+	
+	option = {
+		name = flavor_hsn.3.b
+		add_prestige_or_monarch_power = { amount = 25 }
+		add_country_modifier = {
+			name = hsn_ayyubid_caliphate
+			duration = -1
+		}
+		custom_tooltip = SEL_ADOPT_TITLE
+	}
+}
+
+#Liberation of the Holy Land
+country_event = {
+	id = ab_ayyubids.2
+	title = ab_ayyubids.2.t
+	desc = ab_ayyubids.2.d
+	picture = JERUSALEM_eventPicture
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_ayyubids.2.a
+		change_monarch_points_or_power = {
+			points = 2
+			power = adm
+		}
+		change_monarch_points_or_power = {
+			points = 2
+			power = dip
+		}
+		change_monarch_points_or_power = {
+			points = 2
+			power = mil
+		}
+		add_country_modifier = {
+			name = hsn_traitors_defeated
+			duration = -1
+		}
+		custom_tooltip = HSN_EXECUTE
+		hidden_effect = {
+			every_province = {
+				limit = {
+					is_core = NAZ
+				}
+				remove_core = NAZ
+			}
+		}
+	}
+}

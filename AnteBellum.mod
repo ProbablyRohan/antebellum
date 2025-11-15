@@ -1,0 +1,17 @@
+name="AnteBellum"
+tags={
+  "Alternative History"
+	"Expansion"
+	"Gameplay"
+	"Military"
+	"National Ideas"
+	"Religion"
+	"New Nations"
+	"Missions And Decisions"
+	"Map"
+	"Events"
+}
+replace_path="common/bookmarks"
+replace_path="gfx/loadingscreens"
+supported_version="v1.37.5.0"
+path="mod/AnteBellum"

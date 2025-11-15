@@ -1,0 +1,20 @@
+namespace = ab_venice
+normal_or_historical_nations = yes
+
+# The Golden Republic
+country_event = {
+	id = ab_venice.1
+	title = ab_venice.1.t
+	desc = ab_venice.1.d
+	picture = ARTWORK_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_venice.1.a
+		override_country_name = LNS
+		change_country_color = { 
+			color = { 128 0 32 }
+		}
+	}
+}

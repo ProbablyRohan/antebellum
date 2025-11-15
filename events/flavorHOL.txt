@@ -1,0 +1,308 @@
+########################################
+# Flavor events for Holland/The Netherlands
+#
+# written by Sara Wendel-Örtqvist & Johan Andersson
+########################################
+
+namespace = flavor_hol
+normal_or_historical_nations = yes
+
+#Constitutionalism and the General Estates
+country_event = {
+	id = flavor_hol.3502
+	title = "flavor_hol.EVTNAME3502"
+	desc = "flavor_hol.EVTDESC3502"
+	picture = ELECTION_REPUBLICAN_eventPicture
+	
+	fire_only_once = yes
+	
+	trigger = {
+		has_country_flag = ab_is_ned_flag
+		OR = {
+			NOT = { has_reform = dutch_republic }
+			NOT = {	has_government_attribute = has_dutch_election }
+			NOT = { has_reform = stadthalter_monarchy_reform }
+		}
+		NOT = { has_reform = celestial_empire }
+		is_revolutionary = no
+		is_subject = no
+	}
+	
+	mean_time_to_happen = {
+		months = 96
+	}
+	
+	# AB [[[
+	immediate = {
+		hidden_effect = {
+			set_country_flag = ned_dutch_republic_event_happened
+		}
+	}
+	# ]]]
+	
+	option = {
+		name = "flavor_hol.EVTOPTB3502" #Confederacy on Republican Model
+		ai_chance = { factor = 100 }
+		if = {
+			limit = { NOT = { government = republic } }
+			change_government = republic
+		}
+		if = {
+			limit = {
+				has_reform = parliamentary_reform
+			}
+			remove_government_reform = parliamentary_reform
+		}
+		add_government_reform = dutch_republic
+	}
+	option = {
+		name = "flavor_hol.EVTOPTA3502" #Confederacy with traces of Monarchism
+		ai_chance = { factor = 0 }
+		if = {
+			limit = { NOT = { government = monarchy } }
+			change_government = monarchy
+		}
+		if = {
+			limit = {
+				has_reform = parliamentary_reform
+			}
+			remove_government_reform = parliamentary_reform
+		}
+		add_government_reform = stadthalter_monarchy_reform
+	}
+	option = {
+		name = "flavor_hol.EVTOPTD3502" #Keep current government
+		ai_chance = { factor = 0 }
+	}
+}
+
+# Dutch Military Reforms
+country_event = {
+	id = flavor_hol.3507
+	title = "flavor_hol.EVTNAME3507"
+	desc = "flavor_hol.EVTDESC3507"
+	picture = REFORM_eventPicture
+	
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = ned_unlocked_military_reforms_flag 
+	}
+	
+	option = {
+		name = "flavor_hol.EVTOPTA3507" # Reform Army and Navy
+		add_dip_power = 100
+		add_mil_power = 100
+		add_navy_tradition = 10
+		add_army_tradition = 10
+	}
+	option = {
+		name = "flavor_hol.EVTOPTB3507" # Reform Army
+		add_mil_power = 200
+		add_army_tradition = 20
+	}
+	option = {
+		name = "flavor_hol.EVTOPTC3507" # Reform Navy
+		add_dip_power = 200
+		add_navy_tradition = 20
+	}
+}
+
+# Calvinism in the Netherlands
+country_event = {
+	id = flavor_hol.3508
+	title = "flavor_hol.EVTNAME3508"
+	desc = "flavor_hol.EVTDESC3508"
+	picture = RELIGION_eventPicture
+	
+	fire_only_once = yes
+	
+	trigger = {
+		has_country_flag = ab_is_ned_flag
+		is_year = 1618
+		religion = reformed
+	}
+	
+	mean_time_to_happen = {
+		months = 120
+	}
+	
+	option = {
+		name = "flavor_hol.EVTOPTA3508" #Gomarism
+		add_country_modifier = {
+			name = hol_gomarism
+			duration = -1
+		}
+	}
+	option = {
+		name = "flavor_hol.EVTOPTB3508" #Arminianism
+		add_country_modifier = {
+			name = hol_arminianism
+			duration = -1
+		}
+	}
+}
+
+# Leiden University
+country_event = {
+	id = flavor_hol.1
+	title = "flavor_hol.EVTNAME1"
+	desc = "flavor_hol.EVTDESC1"
+	picture = UNIVERSITY_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "flavor_hol.EVTOPTA1" #Sponsor the university
+		add_years_of_income = -0.25
+		add_prestige = 5
+		4383 = {
+			add_or_upgrade_university_building = yes
+		}
+		add_innovativeness_small_effect = yes
+	}
+	option = {
+		name = "flavor_hol.EVTOPTB1" #Do nothing
+		add_prestige = -1
+
+	}
+}
+
+#Synod of Dort
+country_event = {
+	id = flavor_hol.2
+	title = "flavor_hol.EVTNAME2"
+	desc = "flavor_hol.EVTDESC2"
+	picture = RELIGION_eventPicture
+	
+	fire_only_once = yes
+	
+	trigger = {
+		has_country_flag = ab_is_ned_flag
+		OR = { 
+			has_country_modifier = hol_gomarism
+			has_country_modifier = hol_arminianism 
+		}
+		is_year = 1640
+	}
+	
+	mean_time_to_happen = {
+		months = 200
+	}
+	
+	option = {
+		name = "flavor_hol.EVTOPTA2" #Gomarism is frowned upon 
+		trigger = {
+			has_country_modifier = hol_gomarism
+		}
+		remove_country_modifier = hol_gomarism
+	}
+	option = {
+		name = "flavor_hol.EVTOPTB2" #Arminianism is condemned
+		trigger = {
+			has_country_modifier = hol_arminianism
+		}
+		remove_country_modifier = hol_arminianism
+	}
+	option = {
+		name = "flavor_hol.EVTOPTC2" #Ignore it
+		add_stability_or_adm_power = yes
+		
+	}
+}
+
+################################################
+# Additional Flavor Events by Henrik Lohmander
+################################################
+#Invitation to William
+country_event = {
+	id = flavor_hol.15
+	title = flavor_hol.15.t
+	desc = flavor_hol.15.d
+	picture = SPY_eventPicture
+	
+	fire_only_once = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = flavor_hol.15.a #Accept
+		ai_chance = {
+			factor = 1
+		}
+		add_casus_belli = {
+			target = FROM
+			type = cb_restore_personal_union
+			months = 60
+		}
+		FROM = {
+			country_event = { id = flavor_hol.16 }
+		}
+		tooltip = {
+			FROM = {
+				add_opinion = {
+					who = NED
+					modifier = ned_accepted_glorious_revolution
+				}
+			}
+		}
+	}
+	option = {
+		name = flavor_hol.15.b #Refuse
+		ai_chance = {
+			factor = 0
+		}
+		FROM = {
+			country_event = { id = flavor_hol.17 }
+		}
+		tooltip = {
+			FROM = {
+				add_opinion = {
+					who = NED
+					modifier = ned_refused_glorious_revolution
+				}
+			}
+		}
+	}
+}
+
+# The Meddlesome Dutch
+country_event = {
+	id = flavor_hol.16
+	title = flavor_hol.16.t
+	desc = flavor_hol.16.d
+	picture = SPY_eventPicture
+	
+	fire_only_once = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = flavor_hol.16.a #Ok.
+		custom_tooltip = flavor_hol.16.a.tt
+		add_opinion = {
+			who = NED
+			modifier = ned_accepted_glorious_revolution
+		}
+	}
+}
+
+# Conspirators in the cold
+country_event = {
+	id = flavor_hol.17
+	title = flavor_hol.17.t
+	desc = flavor_hol.17.d
+	picture = SPY_eventPicture
+	
+	fire_only_once = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = flavor_hol.17.a #Great!
+		add_opinion = {
+			who = NED
+			modifier = ned_refused_glorious_revolution
+		}
+	}
+}

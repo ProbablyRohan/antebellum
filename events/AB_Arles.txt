@@ -1,0 +1,136 @@
+namespace = ab_arles
+normal_or_historical_nations = yes
+
+country_event = {
+	id = ab_arles.1
+	title = "ab_arles.1.t"
+	desc = "ab_arles.1.d"
+	picture = BAD_WITH_MONARCH_eventPicture
+
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_arles.1.a
+		add_legitimacy = 20
+		add_country_modifier = {
+			name = "ars_reunited"
+			duration = 5475
+		}
+		if = {
+			limit = {
+				was_tag = UPB
+			}
+			add_accepted_culture_or_dip_power = { culture = occitain dip_reward = yes }
+		}
+		else_if = {
+			limit = {
+				was_tag = LWB
+			}
+			add_accepted_culture_or_dip_power = { culture = burgundian dip_reward = yes  }
+		}
+	}
+}
+
+#Vegeance for Valencia
+country_event = {
+	id = ab_arles.2
+	title = ab_arles.2.t
+	desc = ab_arles.2.d
+	picture = BATTLE_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_arles.2.a
+		if = {
+			limit = {
+				religion = catholic
+			}
+			220 = {
+				change_religion = catholic
+			}
+			custom_tooltip = ARS_CENTER_VALENCIA
+			hidden_effect = {
+				220 = {
+					add_reform_center = catholic
+				}
+				220 = {
+					province_event = {
+						id = ab_francia.38
+						days = 9125
+					}
+				}
+			}
+		}
+		custom_tooltip = FRC_CLEAR_WE
+		hidden_effect = {
+			add_war_exhaustion = -20
+		}
+		add_country_modifier = {
+			name = "ars_avenged_valencia"
+			duration = -1
+		}
+	}
+}
+
+#Fall of Francia
+country_event = {
+	id = ab_arles.3
+	title = ab_arles.3.t
+	desc = ab_arles.3.d
+	picture = HRE_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_arles.3.a
+		custom_tooltip = LOT_UNLOCK_PALADINS
+		change_monarch_points_or_power = {
+			points = 1
+			power = mil
+		}
+		add_ruler_modifier = {
+			name = "lot_ascendant"
+			duration = -1
+		}
+		hidden_effect = {
+			add_country_modifier = {
+				name = "ab_unlock_10_paladins"
+				duration = -1
+			}
+		}
+	}
+}
+
+#The Kingdom of Arles
+country_event = {
+	id = ab_arles.4
+	title = ab_arles.4.t
+	desc = ab_arles.4.d
+	picture = BAD_WITH_MONARCH_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_arles.4.a
+		if = {
+			limit = {
+				tag = LWB
+			}
+			add_casus_belli = {
+				type = cb_restore_personal_union
+				months = 300
+				target = UPB
+			}
+		}
+		else = {
+			add_casus_belli = {
+				type = cb_restore_personal_union
+				months = 300
+				target = LWB
+			}
+		}
+	}
+}

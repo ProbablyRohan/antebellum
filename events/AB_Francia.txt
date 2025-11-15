@@ -1,0 +1,1366 @@
+namespace = ab_francia
+normal_or_historical_nations = yes
+
+#Reclamation of Calais
+country_event = {
+	id = ab_francia.1
+	title = ab_francia.1.t
+	desc = ab_francia.1.d
+	picture = HARBOUR_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		ai_chance = { factor = 100 }
+		name = ab_francia.1.a
+		87 = {
+			change_culture = ROOT
+			add_unrest = 10
+		}
+	}
+	
+	option = {
+		name = ab_francia.1.b
+		87 = {
+			change_culture = wallonian
+			add_unrest = 5
+		}
+	}
+	
+	option = {
+		name = ab_francia.1.c
+		87 = {
+			add_unrest = -5
+		}
+	}
+}
+
+#Fall of Cordoba
+country_event = {
+	id = ab_francia.2
+	title = ab_francia.2.t
+	desc = ab_francia.2.d
+	picture = COUNTRY_COLLAPSE_eventPicture
+	
+	is_triggered_only = yes
+	
+	major = yes
+	
+	option = {
+		name = ab_francia.2.a
+		add_prestige = 50
+		add_treasury = 1000
+		add_army_professionalism = 0.1
+		225 = {
+			add_devastation = 25
+			add_base_tax = -2
+			add_base_production = -2
+			add_base_manpower = -2
+		}
+	}
+}
+
+#Advisors Leaving
+country_event = {
+	id = ab_francia.3
+	title = ab_francia.3.t
+	desc = ab_francia.3.d
+	picture = BANKRUPTCY_eventPicture
+	
+	trigger = {
+		tag = FRC
+		has_disaster = frankish_succession_crisis
+	}
+	
+	fire_only_once = yes
+	
+	mean_time_to_happen = {
+		months = 3
+	}
+	
+	option = {
+		name = ab_francia.3.a
+		add_years_of_income = -0.35
+	}
+	
+	option = {
+		ai_chance = { factor = 100 }
+		name = ab_francia.3.b
+			add_country_modifier = {
+				name = "frc_advisors_leaving"
+				duration = -1
+			}
+			
+			custom_tooltip = advisors_leave_court_frc
+			hidden_effect = {
+				kill_advisor_by_category_effect = { ADM = yes }
+				kill_advisor_by_category_effect = { DIP = yes }
+				kill_advisor_by_category_effect = { MIL = yes }
+				kill_advisor = magistrate
+				kill_advisor = councilor
+				kill_advisor = dragoon
+				kill_advisor = colonist
+				kill_advisor = siegeengineer
+				kill_advisor = architect
+				kill_advisor = visionary
+				kill_advisor = drillmaster
+				kill_advisor = dockmaster
+				kill_advisor = planner
+				kill_advisor = scholar
+				kill_advisor = missionary
+			}
+	}
+}
+
+#Taxes
+country_event = {
+	id = ab_francia.4
+	title = ab_francia.4.t
+	desc = ab_francia.4.d
+	picture = FARMING_eventPicture
+	
+	trigger = {
+		tag = FRC
+		has_disaster = frankish_succession_crisis
+	}
+	
+	fire_only_once = yes
+	
+	mean_time_to_happen = {
+		months = 18
+	}
+	
+	option = {
+		name = ab_francia.4.a
+			ai_chance = { factor = 100 }
+			add_country_modifier = {
+				name = frc_tax1
+				duration = 365
+			}
+	}
+	
+	option = {
+		name = ab_francia.4.b
+			ai_chance = { factor = 0 }
+			add_country_modifier = {
+				name = frc_tax2
+				duration = 365
+			}
+	}
+	
+	option = {
+		name = ab_francia.4.c
+			ai_chance = { factor = 0 }
+			add_country_modifier = {
+				name = frc_tax3
+				duration = 365
+			}
+	}
+	
+	option = {
+		name = ab_francia.4.ce
+			ai_chance = { factor = 0 }
+			add_country_modifier = {
+				name = frc_tax4
+				duration = 365
+			}
+	}
+}
+
+#Nobles demand money
+country_event = {
+	id = ab_francia.5
+	title = ab_francia.5.t
+	desc = ab_francia.5.d
+	picture = COURT_eventPicture
+	
+	trigger = {
+		tag = FRC
+		has_disaster = frankish_succession_crisis
+	}
+	
+	fire_only_once = yes
+	
+	mean_time_to_happen = {
+		months = 13
+	}
+	
+	option = {
+		ai_chance = { factor = 100 }
+		name = ab_francia.5.a
+			add_prestige = -5
+			add_legitimacy = -5
+			add_years_of_income = -0.35
+		add_estate_loyalty = {
+			estate = estate_nobles
+			loyalty = 15
+		}
+	}
+
+	
+	option = {
+		name = ab_francia.5.b
+			add_prestige = 5
+			add_legitimacy = 5
+		random_owned_province = {
+			noble_rebels = 2
+		}
+		add_estate_loyalty = {
+			estate = estate_nobles
+			loyalty = -15
+		}
+	}
+	
+	option = {
+		name = ab_francia.5.c
+		add_years_of_income = 0.45
+		random_owned_province = {
+			noble_rebels = 3
+		}
+		add_estate_loyalty = {
+			estate = estate_nobles
+			loyalty = -25
+		}
+	}
+}
+
+#Enemies Abroad
+country_event = {
+	id = ab_francia.6
+	title = ab_francia.6.t
+	desc = ab_francia.6.d
+	picture = BORDER_TENSION_eventPicture
+	
+	trigger = {
+		tag = FRC
+		has_disaster = frankish_succession_crisis
+	}
+	
+	mean_time_to_happen = {
+		months = 15
+	}
+	
+	fire_only_once = yes 
+	
+	option = {
+		name = ab_francia.6.a
+		186 = {
+			add_devastation = 50
+		}
+		add_opinion = {
+			who = LOT
+			modifier = frc_border_friction
+		}
+	}
+}
+
+#Enemies at Home
+country_event = {
+	id = ab_francia.7
+	title = ab_francia.7.t
+	desc = ab_francia.7.d
+	picture = ANGRY_MOB_eventPicture
+	
+	trigger = {
+		tag = FRC
+		has_disaster = frankish_succession_crisis
+	}
+	
+	mean_time_to_happen = {
+		months = 6
+	}
+	
+	fire_only_once = yes 
+	
+	option = {
+		name = ab_francia.7.a
+		random_owned_province = {
+			leadered_peasant_rebels = 3
+		}
+	}
+}
+
+#Lothairs Heir
+country_event = {
+	id = ab_francia.8
+	title = ab_francia.8.t
+	desc = ab_francia.8.d
+	picture = NEW_HEIR_eventPicture
+	
+	
+	trigger = {
+		tag = FRC
+		has_heir = no
+		has_disaster = frankish_succession_crisis
+	}
+	
+	mean_time_to_happen = {
+		months = 18
+	}
+	
+	fire_only_once = yes 
+	
+	option = {
+		ai_chance = { factor = 100 }
+		name = ab_francia.8.a
+		add_prestige = -20
+		add_legitimacy = -20
+		define_heir = {
+			claim = 35
+			dynasty = ROOT
+			name = "Louis"
+			adm = 3
+			dip = 2
+			mil = 3
+		}
+		random_owned_province = {
+			noble_rebels = 2
+		}
+	}
+	
+	option = {
+		name = ab_francia.8.b
+	}
+}
+
+#Imperial Reinforcements
+country_event = {
+	id = ab_francia.9
+	title = ab_francia.9.t
+	desc = ab_francia.9.d
+	picture = BATTLE_eventPicture
+	
+	trigger = {
+		tag = FRC
+		has_disaster = frankish_succession_crisis
+		is_year = 1446
+	}
+	
+	mean_time_to_happen = {
+		months = 2
+	}
+	
+	fire_only_once = yes 
+	
+	option = {
+		name = ab_francia.9.a
+		ai_chance = { factor = 100 }
+		add_manpower = 5
+	}
+	
+	option = {
+		name = ab_francia.9.b
+		add_mil_power = 50
+	}
+}
+
+# The Birth of a Permanent Taxation System
+country_event = {
+	id = ab_francia.10
+	title = ab_francia.10.t
+	desc = ab_francia.10.d
+	picture = ECONOMY_eventPicture
+
+	is_triggered_only = yes
+	
+	option = {		# Issue it
+		name = ab_francia.10.a
+		if = {
+			limit = {
+				NOT = { has_completed_all_reforms_trigger = yes }
+			}
+			add_reform_progress_small_effect = yes
+		}
+		capital_scope = {
+			add_base_tax = 1
+			add_province_modifier = {
+				name = permanent_tax_system
+				duration = 3650
+			}
+		}
+		add_innovativeness_small_effect = yes
+		random_owned_province = {
+			limit = {
+				region = france_region
+				is_capital = no
+			}
+			add_base_tax = 1
+			add_province_modifier = {
+				name = permanent_tax_system
+				duration = 3650
+			}
+		}
+	}
+}
+
+# The State take control of the Guilds
+country_event = {
+	id = ab_francia.11
+	title = ab_francia.11.t
+	desc = ab_francia.11.d
+	picture = ECONOMY_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {		# Take Control of the Guilds
+		name = ab_francia.11.a
+		if = {
+			limit = {
+				NOT = { has_completed_all_reforms_trigger = yes }
+			}
+			add_reform_progress_small_effect = yes
+		}
+		add_years_of_income = 0.33
+	}
+	option = {		# Do not mess with the Guilds
+		name = ab_francia.11.b
+		add_stability_or_adm_power = yes
+	}
+	option = {		# Give more control to the Guilds
+		name = ab_francia.11.c
+		add_adm_power = 35
+		add_dip_power = 35
+		add_mil_power = 35
+	}
+}
+
+#100th anniversary of the Battle of Valencia
+country_event = {
+	id = ab_francia.15
+	title = ab_francia.15.t
+	desc = ab_francia.15.d
+	picture = BATTLE_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_francia.15.a
+		add_prestige = -5
+	}
+	
+}
+
+# Army deserters
+country_event = {
+	id = ab_francia.16
+	title = ab_francia.16.t
+	desc = ab_francia.16.d
+	picture = LAND_MILITARY_eventPicture
+	
+	trigger = {
+		tag = FRC
+		has_disaster = frankish_succession_crisis
+	}
+	
+	fire_only_once = yes
+	
+	mean_time_to_happen = {
+		months = 20
+	}
+	
+	option = {
+		name = "EVTOPTA3095"			# Try to strengthen their morale
+		add_years_of_income = -0.50
+		add_legitimacy = 5		
+		add_country_modifier = {
+			name = "morale_boost"
+			duration = 1825
+		}		
+	}
+	option = {
+		name = "EVTOPTB3095"			# We have no resources for that
+		ai_chance = { factor = 0 }
+		add_country_modifier = {
+			name = "deserters"
+			duration = 1825
+		}		
+		add_yearly_manpower = -0.25
+	}
+}
+
+#Lothair embarassed the court
+country_event = {
+	id = ab_francia.17
+	title = ab_francia.17.t
+	desc = ab_francia.17.d
+	picture = ACCUSATION_eventPicture
+	
+	trigger = {
+		tag = FRC
+		is_year = 1446
+		has_disaster = frankish_succession_crisis
+		has_ruler = "Lothair III"
+	}
+	
+	mean_time_to_happen = {
+		months = 3
+	}
+	
+	fire_only_once = yes 
+	
+	option = {
+		name = ab_francia.17.a
+			BOU = {
+				add_liberty_desire = 25
+			}
+			GUY = {
+				add_liberty_desire = 25
+			}
+			TOU = {
+				add_liberty_desire = 25
+			}
+			NEV = {
+				add_liberty_desire = 25
+			}
+	}
+	
+}
+
+#200th anniversary of the Battle of Valencia
+country_event = {
+	id = ab_francia.18
+	title = ab_francia.18.t
+	desc = ab_francia.18.d
+	picture = BATTLE_eventPicture
+	
+	is_triggered_only = yes
+	
+	fire_only_once = yes 
+	
+	option = {
+		name = ab_francia.18.a
+	}
+	
+}
+
+#Astolfo 1
+country_event = {
+	id = ab_francia.20
+	title = ab_francia.20.t
+	desc = ab_francia.20.d
+	picture = ANGRY_MOB_eventPicture
+
+	fire_only_once = yes
+	
+	trigger = {
+		tag = FRC 
+		has_regency = no
+		has_consort_regency = no
+		is_lesser_in_union = no
+		dynasty = "Carolingian"
+		OR = {
+		ENG = {
+			NOT = {
+				legitimacy = 50
+			}
+		}
+		GBR = {
+			NOT = {
+				legitimacy = 50
+			}
+		}
+		}
+	}
+	
+	mean_time_to_happen = {
+		months = 3
+	}
+	
+	option = {
+		name = ab_francia.20.a
+		ai_chance = { factor = 0 }
+		add_mil_power = -100
+		add_years_of_income = -1
+		custom_tooltip = FRC_ENG_REBELLION
+		ENG = {
+			set_country_flag = eng_frankish_rebellion
+		}
+		GBR = {
+			set_country_flag = eng_frankish_rebellion
+		}
+	}
+	option = {
+		name = ab_francia.20.b
+		ai_chance = { factor = 100 }
+	}
+}
+
+#Astolfo 2
+country_event = {
+	id = ab_francia.21
+	title = ab_francia.21.t
+	desc = ab_francia.21.d
+	picture = ANGRY_MOB_eventPicture
+
+	fire_only_once = yes
+	
+	trigger = {
+		OR = {
+			tag = ENG
+			tag = GBR
+		}
+		has_country_flag = eng_frankish_rebellion
+	}
+	
+	mean_time_to_happen = {
+		months = 3
+	}
+	
+	option = {
+		name = ab_francia.21.a
+		235 = {
+			spawn_rebels = {
+				type = pretender_rebels
+				size = 3
+				leader = "Astolfo"
+				leader_dynasty = "Carolingian"
+			}
+		}
+	}
+
+}
+
+#AI Help 2
+country_event = {
+	id = ab_francia.23
+	title = ab_francia.23.t
+	desc = ab_francia.23.d
+	picture = GOOD_WITH_MONARCH_eventPicture
+	
+	hidden = yes
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		ai = yes
+	}
+	
+	option = {
+		name = ab_francia.23.a
+		if = {
+			limit = {
+				BRI = { ai = yes }
+			}
+			set_ai_attitude = {
+				attitude = attitude_hostile
+				who = BRI
+			}
+			BRI = {
+				add_opinion = {
+					who = ROOT
+					modifier = ab_expansion_target
+				}
+				reverse_add_opinion = {
+					who = ROOT
+					modifier = ab_expansion_target
+				}
+			}
+		}
+		if = {
+			limit = {
+				NRM = { ai = yes }
+			}
+			set_ai_attitude = {
+				attitude = attitude_hostile
+				who = NRM
+			}
+			NRM = {
+				add_opinion = {
+					who = ROOT
+					modifier = ab_expansion_target
+				}
+				reverse_add_opinion = {
+					who = ROOT
+					modifier = ab_expansion_target
+				}
+			}
+		}
+	}
+}
+
+#Fate of Iberia - Iberia
+country_event = {
+	id = ab_francia.29
+	title = ab_francia.29.t
+	desc = ab_francia.29.d
+	picture = GOOD_WITH_MONARCH_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_francia.29.a
+		ai_chance = {
+			factor = 100
+		}
+		set_in_empire = yes
+		FRC = {
+			country_event = { id = ab_francia.35 }
+		}
+	}
+	
+	option = {
+		name = ab_francia.29.a
+		ai_chance = {
+			factor = 0
+		}
+		if = {
+			limit = {
+				tag = GAL
+			}
+			FROM = {
+				set_country_flag = gal_refused_membership
+			}
+		}
+		if = {
+			limit = {
+				tag = ASU
+			}
+			FROM = {
+				set_country_flag = asu_refused_membership
+			}
+		}
+		if = {
+			limit = {
+				tag = NAV
+			}
+			FROM = {
+				set_country_flag = nav_refused_membership
+			}
+		}
+		add_opinion = {
+			who = FRC
+			modifier = frc_refused_membership
+		}
+		reverse_add_opinion = {
+			who = FRC
+			modifier = frc_refused_membership
+		}
+		FROM = {
+			country_event = { id = ab_francia.32 days = 10 }
+		}
+	}
+}
+
+#Temporary Mission Unlock
+country_event = {
+	id = ab_francia.30
+	title = ab_francia.30.t
+	desc = ab_francia.30.d
+	picture = GOOD_WITH_MONARCH_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_francia.30.a
+		set_country_flag = frc_unlocked_timed
+		hidden_effect = {
+			swap_non_generic_missions = yes
+		}
+		country_event = { id = ab_francia.31 days = 10 }
+	}
+}
+
+#Fate of Iberia - Francia
+country_event = {
+	id = ab_francia.31
+	title = ab_francia.31.t
+	desc = ab_francia.31.d
+	picture = GOOD_WITH_MONARCH_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_francia.31.a
+		ai_chance = {
+			factor = 100
+		}
+		ASU = {
+			country_event = { id = ab_francia.29 days = 10 }
+		}
+		NAV = {
+			country_event = { id = ab_francia.29 days = 10 }
+		}
+		GAL = {
+			country_event = { id = ab_francia.29 days = 10 }
+		}
+	}
+	
+}
+
+#Fate of Iberia - Francia negative response
+country_event = {
+	id = ab_francia.32
+	title = ab_francia.32.t
+	desc = ab_francia.32.d
+	picture = GOOD_WITH_MONARCH_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_francia.32.a
+		country_event = { id = ab_francia.33 }
+	}
+	
+}
+
+#Fate of Iberia - Timed Failed 1
+country_event = {
+	id = ab_francia.33
+	title = ab_francia.33.t
+	desc = ab_francia.33.d
+	picture = GOOD_WITH_MONARCH_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_francia.32.a
+		clr_country_flag = frc_unlocked_timed
+		set_country_flag = frc_failed_timed
+		hidden_effect = {
+			swap_non_generic_missions = yes
+		}
+	}
+	
+}
+
+#Fate of Iberia - Timed Failed 2
+country_event = {
+	id = ab_francia.34
+	title = ab_francia.34.t
+	desc = ab_francia.34.d
+	picture = GOOD_WITH_MONARCH_eventPicture
+	
+	fire_only_once = yes
+	
+	trigger = {
+		has_country_flag = frc_unlocked_timed
+		NOT = { mission_completed = frc_safeguard_iberia }
+		OR = {
+			NOT = {
+				exists = ASU
+			}
+			NOT = {
+				exists = GAL
+			}
+			NOT = {
+				exists = NAV
+			}
+		}
+	}
+	
+	option = {
+		name = ab_francia.34.a
+		clr_country_flag = frc_unlocked_timed
+		set_country_flag = frc_failed_timed
+		hidden_effect = {
+			swap_non_generic_missions = yes
+		}
+	}
+}
+
+#Fate of Iberia - Francia positive response
+country_event = {
+	id = ab_francia.35
+	title = ab_francia.35.t
+	desc = ab_francia.35.d
+	picture = GOOD_WITH_MONARCH_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_francia.35.a
+	}
+}
+
+#Legacy of the Normans
+country_event = {
+	id = ab_francia.36
+	title = ab_francia.36.t
+	desc = ab_francia.36.d
+	picture = AB_NORMAN_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_francia.36.a
+		hidden_effect = {
+			set_country_flag = frc_english_focus
+			swap_non_generic_missions = yes
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = ab_francia.36.b
+		hidden_effect = {
+			set_country_flag = frc_sicilian_focus
+			swap_non_generic_missions = yes
+		}
+		sicily_area = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+		western_sicily_area = {
+			limit = {
+				NOT = { is_core = ROOT }
+				NOT = { is_permanent_claim = ROOT }
+			}
+			add_permanent_claim = ROOT
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+#Fate of Francia
+country_event = {
+	id = ab_francia.37
+	title = ab_francia.37.t
+	desc = ab_francia.37.d
+	picture = AB_CHARLEMAGNE_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_francia.37.a
+		hidden_effect = {
+			set_country_flag = frc_frankish_focus
+			swap_non_generic_missions = yes
+		}
+		wallonia_area = {
+			limit = {
+				NOT = { is_permanent_claim = ROOT	}
+				NOT = { is_core = ROOT	}
+			}
+			add_permanent_claim = ROOT
+		}
+		lower_rhineland_area = {
+			limit = {
+				NOT = { is_permanent_claim = ROOT	}
+				NOT = { is_core = ROOT	}
+			}
+			add_permanent_claim = ROOT
+		}
+		piedmont_area = {
+			limit = {
+				NOT = { is_permanent_claim = ROOT	}
+				NOT = { is_core = ROOT	}
+			}
+			add_permanent_claim = ROOT
+		}
+		liguria_area = {
+			limit = {
+				NOT = { is_permanent_claim = ROOT	}
+				NOT = { is_core = ROOT	}
+			}
+			add_permanent_claim = ROOT
+		}
+		lombardy_area = {
+			limit = {
+				NOT = { is_permanent_claim = ROOT	}
+				NOT = { is_core = ROOT	}
+			}
+			add_permanent_claim = ROOT
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+
+	option = {
+		name = ab_francia.37.b
+		hidden_effect = {
+			set_country_flag = frc_hre_focus
+			swap_non_generic_missions = yes
+		}
+		ai_chance = {
+			factor = 50
+		}
+	}
+}
+
+#Remove Center
+province_event = {
+	id = ab_francia.38
+	title = none
+	desc = none
+	picture = none
+	hidden = yes	
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	immediate = {
+		remove_reform_center = catholic
+	}
+	
+	option = { }
+}
+
+#The Crown of Iberia
+country_event = {
+	id = ab_francia.40
+	title = ab_francia.40.t
+	desc = ab_francia.40.d
+	picture = GOOD_WITH_MONARCH_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_francia.40.a
+		add_adm_power = 200
+		iberia_region = {
+			add_province_modifier = { 
+				name = frc_consolidate_iberia
+				duration = 7300
+			}
+		}
+	}
+	
+	option = {
+		name = ab_francia.40.b
+		trigger = {
+			is_emperor = yes
+		}
+		custom_tooltip = FRK_SHATTER_IBERIA
+		hidden_effect = {
+			alentejo_area = {
+				remove_core = ROOT
+				remove_claim = ROOT
+				add_core = GAL
+				cede_province = GAL
+			}
+			beieras_area = {
+				remove_core = ROOT
+				remove_claim = ROOT
+				add_core = GAL
+				cede_province = GAL
+			}
+			galicia_area = {
+				remove_core = ROOT
+				remove_claim = ROOT
+				add_core = GAL
+				cede_province = GAL
+			}
+			GAL = {
+				set_in_empire = yes
+				change_religion = ROOT
+				capital_scope = {
+					change_religion = ROOT
+				}
+				add_truce_with = ROOT
+				add_opinion = {
+					who = ROOT
+					modifier = opinion_liberated_iberian_princes
+				}
+				set_government_rank = 1
+			}
+
+			castille_area = {
+				remove_core = ROOT
+				remove_claim = ROOT
+				add_core = CAS
+				cede_province = CAS
+			}
+			toledo_area = {
+				remove_core = ROOT
+				remove_claim = ROOT
+				add_core = CAS
+				cede_province = CAS
+			}
+			lower_andalucia_area = {
+				remove_core = ROOT
+				remove_claim = ROOT
+				add_core = CAS
+				cede_province = CAS
+			}
+			upper_andalucia_area = {
+				remove_core = ROOT
+				remove_claim = ROOT
+				add_core = CAS
+				cede_province = CAS
+			}
+			CAS = {
+				set_in_empire = yes
+				change_religion = ROOT
+				capital_scope = {
+					change_religion = ROOT
+				}
+				add_truce_with = ROOT
+				add_opinion = {
+					who = ROOT
+					modifier = opinion_liberated_iberian_princes
+				}
+				set_government_rank = 1
+			}
+
+			extremadura_area = {
+				remove_core = ROOT
+				remove_claim = ROOT
+				add_core = LON
+				cede_province = LON
+			}
+			leon_area = {
+				remove_core = ROOT
+				remove_claim = ROOT
+				add_core = LON
+				cede_province = LON
+			}
+			LON = {
+				set_in_empire = yes
+				change_religion = ROOT
+				capital_scope = {
+					change_religion = ROOT
+				}
+				add_truce_with = ROOT
+				add_opinion = {
+					who = ROOT
+					modifier = opinion_liberated_iberian_princes
+				}
+				set_government_rank = 1
+			}
+
+			valencia_area = {
+				remove_core = ROOT
+				remove_claim = ROOT
+				add_core = VAL
+				cede_province = VAL
+			}
+			VAL = {
+				set_in_empire = yes
+				change_religion = ROOT
+				capital_scope = {
+					change_religion = ROOT
+				}
+				add_truce_with = ROOT
+				add_opinion = {
+					who = ROOT
+					modifier = opinion_liberated_iberian_princes
+				}
+				set_government_rank = 1
+			}
+
+			aragon_area = {
+				remove_core = ROOT
+				remove_claim = ROOT
+				add_core = ARA
+				cede_province = ARA
+			}
+			ARA = {
+				set_in_empire = yes
+				change_religion = ROOT
+				capital_scope = {
+					change_religion = ROOT
+				}
+				add_truce_with = ROOT
+				add_opinion = {
+					who = ROOT
+					modifier = opinion_liberated_iberian_princes
+				}
+				set_government_rank = 1
+			}
+
+			asturias_area = {
+				remove_core = ROOT
+				remove_claim = ROOT
+				add_core = ASU
+				cede_province = ASU
+			}
+			ASU = {
+				set_in_empire = yes
+				change_religion = ROOT
+				capital_scope = {
+					change_religion = ROOT
+				}
+				add_truce_with = ROOT
+				add_opinion = {
+					who = ROOT
+					modifier = opinion_liberated_iberian_princes
+				}
+				set_government_rank = 1
+			}
+
+			catalonia_area = {
+				remove_core = ROOT
+				remove_claim = ROOT
+				add_core = CAT
+				cede_province = CAT
+			}
+			CAT = {
+				set_in_empire = yes
+				change_religion = ROOT
+				capital_scope = {
+					change_religion = ROOT
+				}
+				add_truce_with = ROOT
+				add_opinion = {
+					who = ROOT
+					modifier = opinion_liberated_iberian_princes
+				}
+				set_government_rank = 1
+			}
+
+			basque_country = {
+				remove_core = ROOT
+				remove_claim = ROOT
+				add_core = NAV
+				cede_province = NAV
+			}
+			NAV = {
+				set_in_empire = yes
+				change_religion = ROOT
+				capital_scope = {
+					change_religion = ROOT
+				}
+				add_truce_with = ROOT
+				add_opinion = {
+					who = ROOT
+					modifier = opinion_liberated_iberian_princes
+				}
+				set_government_rank = 1
+			}
+
+			baleares_area = {
+				remove_core = ROOT
+				remove_claim = ROOT
+				add_core = MJO
+				cede_province = MJO
+			}
+			MJO = {
+				set_in_empire = yes
+				change_religion = ROOT
+				capital_scope = {
+					change_religion = ROOT
+				}
+				add_truce_with = ROOT
+				add_opinion = {
+					who = ROOT
+					modifier = opinion_liberated_iberian_princes
+				}
+				set_government_rank = 1
+			}
+		}
+	}
+	
+	option = {
+		name = ab_francia.40.c
+		trigger = {
+			NOT = {
+				exists = IBE
+			}
+		}
+		custom_tooltip = FRK_IBERIA_RELEASE
+		hidden_effect = {	
+			iberia_region = {
+				limit = { owned_by = ROOT }
+				remove_core = ROOT
+				add_core = IBE
+			}
+			release = IBE
+			create_union = IBE
+			IBE = {
+				add_treasury = 1000
+				add_manpower = 10
+				add_stability = 1
+			}
+		}
+	}
+	
+}
+
+#Avenging Valencia
+country_event = {
+	id = ab_francia.41
+	title = ab_francia.41.t
+	desc = ab_francia.41.d
+	picture = BATTLE_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_francia.41.a
+		custom_tooltip = FRC_CLEAR_WE
+		hidden_effect = {
+			add_war_exhaustion = -20
+		}
+		change_monarch_points_or_power = {
+			points = 1
+			power = mil
+		}
+		add_ruler_modifier = { 
+			name = frc_avenger_of_valencia
+			duration = -1
+		}
+		iberia_region = {
+			limit = {
+				NOT = { is_permanent_claim = ROOT	}
+				NOT = { is_core = ROOT	}
+			}
+			add_permanent_claim = ROOT
+		}
+	}
+}
+
+#Imperium Romanum
+country_event = {
+	id = ab_francia.42
+	title = ab_francia.42.t
+	desc = ab_francia.42.d
+	picture = HRE_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_francia.42.a
+		change_monarch_points_or_power = {
+			points = 2
+			power = dip
+		}
+		add_country_modifier = {
+			name = "frc_romanum"
+			duration = -1
+		}
+		custom_tooltip = FRC_CLAIMS_ALL_EUROPE
+		hidden_effect = {
+			every_province = {
+				limit = {
+					OR = {
+						superregion = europe_superregion
+						superregion = eastern_europe_superregion
+					}
+				}
+				add_permanent_claim = ROOT
+			}
+		}
+	}
+}
+
+#Imperium Francorum
+country_event = {
+	id = ab_francia.43
+	title = ab_francia.43.t
+	desc = ab_francia.43.d
+	picture = AB_CHARLEMAGNE_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_francia.43.a
+		change_monarch_points_or_power = {
+			points = 2
+			power = mil
+		}
+		add_country_modifier = {
+			name = "frc_carolingian"
+			duration = -1
+		}
+		unlock_estate_privilege = {
+			estate_privilege = estate_nobles_frankish_unity
+		}
+	}
+}

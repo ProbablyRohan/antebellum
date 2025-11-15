@@ -1,0 +1,278 @@
+namespace = ab_brapru
+
+# The Confederation of Germany - sending invitation 
+country_event = {
+	id = ab_brapru.3
+	title = ab_brapru.3.t 
+	desc = ab_brapru.3.d 
+	picture = PRUSSIA_eventPicture
+
+	major = yes
+
+	is_triggered_only = yes 
+	
+	option = {
+		name = ab_brapru.3.a
+		custom_tooltip = ab_brapru.3.join_tt
+		hidden_effect = {
+			every_country = {
+				limit = {
+					capital_scope = {
+						OR = {
+							region = north_german_region
+							region = south_german_region
+						}
+					}
+					is_subject = no
+					is_lesser_in_union = no
+					NOT = { tag = PRU }
+					culture_group = germanic 
+				}
+				country_event = { id = ab_brapru.4 }
+			}
+		}
+	}
+}
+# The Confederation of Germany - invitation
+country_event = {
+	id = ab_brapru.4
+	title = ab_brapru.4.t
+	desc = ab_brapru.4.d
+	picture = PRUSSIA_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_brapru.4.b 
+		ai_chance = { 
+			factor = 25
+			modifier = {
+				factor = 0
+				tag = STY
+			}
+			modifier = {
+				factor = 0
+				tag = SWI
+			}
+			modifier = {
+				factor = 0
+				tag = HAS
+			}
+			modifier = {
+				factor = 0
+				total_development = 75
+			}
+			modifier = {
+				factor = 0
+				has_reform = free_city
+			}
+			modifier = {
+				factor = 0
+				tag = BOH
+			}
+			modifier = {
+				factor = 0
+				tag = HAB
+			}
+			modifier = {
+				factor = 0
+				is_rival = PRU
+			}
+			modifier = {
+				factor = 0
+				is_elector = yes
+			}
+			modifier = {
+				factor = 0
+				primary_culture = austrian
+			}
+		}
+		FROM = {
+			country_event = { id = ab_brapru.6 }
+		}
+	}
+	
+	option = {
+		name = ab_brapru.4.c
+		ai_chance = { 
+			factor = 25
+		}
+		FROM = {
+			country_event = { id = ab_brapru.7 }
+		}		
+	}
+}
+
+# German states join the confederation - member
+country_event = {
+	id = ab_brapru.6
+	title = ab_brapru.6.t
+	desc = ab_brapru.6.d
+	picture = PRUSSIA_eventPicture
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_brapru.6.a
+		inherit = FROM
+	}
+}
+
+# German state refuses to join
+country_event = {
+	id = ab_brapru.7
+	title = ab_brapru.7.t
+	desc = ab_brapru.7.d
+	picture = PRUSSIA_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_brapru.7.a
+		add_casus_belli = {
+			target = FROM
+			type = cb_vassalize_mission
+			months = 120
+		}
+	}
+}
+
+country_event = {
+	id = ab_brapru.8
+	title = ab_brapru.8.t
+	desc = ab_brapru.8.d
+	picture = VILLAGE_BURNING_eventPicture
+	
+	is_triggered_only = yes
+	
+	major = yes
+	
+	option = {
+		name = ab_brapru.8.a
+		add_prestige = 25
+		4745 = {
+			add_devastation = 100
+			change_religion = ROOT
+		}
+		destroy_great_project = {
+			type = temple_of_arkona
+		}
+	}
+}
+
+country_event = {
+	id = ab_brapru.9
+	title = ab_brapru.9.t
+	desc = ab_brapru.9.d
+	picture = PRUSSIA_eventPicture
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = ab_brapru.9.a #Prussian Blue
+		set_country_flag = has_overriden_color_flag
+		change_country_color = { 
+			color = { 0 49 83 }
+		}
+	}
+	
+	option = {
+		name = ab_brapru.9.b #Old Vanilla Grey
+		set_country_flag = has_overriden_color_flag
+		change_country_color = { 
+			color = { 143  141  128 }
+		}
+	}
+	
+	option = {
+		name = ab_brapru.9.c #Victoria II Yellow lmfao
+		set_country_flag = has_overriden_color_flag
+		change_country_color = { 
+			color = { 244  231  110 }
+		}
+	}
+}
+
+
+#Germanization
+province_event = {
+	id = ab_brapru.10
+	title = ab_brapru.10.t
+	desc = ab_brapru.10.d
+	picture = BYZ_BYZANTINE_EAGLE_eventPicture
+	
+	hidden = yes
+	
+	mean_time_to_happen = {
+		months = 380
+	}
+	
+	trigger = {
+		owner = {
+			has_country_flag = bra_ostsiedlung_flag
+		}
+		OR = {
+			region = wendia_region
+			area = east_prussia_area
+			area = west_prussia_area
+			AND = {
+				area = silesia_area
+				owner = { has_country_flag = bra_silesia_spread }
+			}
+			AND = {
+				region = baltic_region
+				owner = { has_country_flag = pru_baltic_spread }
+			}
+		}
+		NOT = {
+			culture_group = germanic
+		}
+		any_neighbor_province = {
+			owned_by = ROOT
+			culture_group = germanic
+		}
+		religion = owner
+	}
+	
+	option = {
+		name = ab_brapru.10.a
+		if = {
+			limit = {
+				region = wendia_region
+			}
+			change_culture = markish_culture
+		}
+		if = {
+			limit = {
+				OR = {
+					area = east_prussia_area
+					area = west_prussia_area
+				}
+			}
+			change_culture = prussian
+		}
+		if = {
+			limit = {
+				owner = {
+					has_country_flag = bra_silesia_spread
+				}
+				area = silesia_area
+			}
+			change_culture = germanic_silesian
+		}
+		if = {
+			limit = {
+				owner = {
+					has_country_flag = pru_baltic_spread
+				}
+				region = baltic_region
+				NOT = {
+					OR = {
+						area = east_prussia_area
+						area = west_prussia_area
+					}
+				}
+			}
+			change_culture = baltic_german
+		}
+	}
+}
